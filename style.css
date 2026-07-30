@@ -1,0 +1,53 @@
+/*Reset do navegador */
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Configuração gerais */
+
+body{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.8;
+    color: #333;
+    background:linear-gradient(
+        0deg,
+        rgba(70, 39, 168, 0.8),
+        rgba(98, 52, 190, 0.8)
+        
+    );
+min-height: 100vh;
+
+}
+
+/* links */
+a{
+    color:rgb(246, 246, 0);
+    text-decoration: none;
+    transition: 0.3s;  
+    font-size: 20px;
+    font-weight: 500;
+    cursor: pointer; 
+}
+
+a:hover {
+    color:rgb(254, 253, 253);
+    font-size: 25px;
+    font-weight: 600;
+}
+
+nav{
+    background: rgb(5, 5, 119);
+    backdrop-filter: blur(8px);
+    position: sticky;
+    top: 0px;
+    z-index: 1000;
+    box-shadow: 0 3px 15px rgb(0,0,0,0.25);
+    padding: 7px 0 15px 10px;
+}
+
+
+
+
