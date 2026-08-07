@@ -1,0 +1,15 @@
+<svg width="640" height="240" viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo TI44, monograma com as letras T e I e o número 44">
+  <title>Logo TI44</title>
+  <desc>Monograma estilizado formado por uma letra T, uma letra I e o número 44 em tons azul-marinho.</desc>
+  <rect width="640" height="240" rx="28" fill="#f8fafc"/>
+  <g transform="translate(40 28)">
+    <rect x="0" y="0" width="110" height="24" rx="12" fill="#0f172a"/>
+    <rect x="42" y="0" width="24" height="140" rx="12" fill="#0f172a"/>
+
+    <rect x="170" y="0" width="24" height="140" rx="12" fill="#0f172a"/>
+    <rect x="170" y="54" width="96" height="24" rx="12" fill="#0f172a"/>
+    <rect x="170" y="96" width="96" height="24" rx="12" fill="#0f172a"/>
+
+    <text x="320" y="112" font-family="Segoe UI, Arial, sans-serif" font-size="92" font-weight="700" fill="#0f172a">44</text>
+  </g>
+</svg>

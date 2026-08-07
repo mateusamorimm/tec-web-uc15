@@ -1,149 +1,262 @@
-/*Reset do navegador */
+/* Variáveis de cor e espaço para manter a identidade visual consistente. */
+:root {
+    --primary: #0f172a;
+    --accent: #2563eb;
+    --text: #1f2937;
+    --muted: #64748b;
+    --surface: #ffffff;
+    --background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 45%, #e2e8f0 100%);
+}
 
-*{
-    margin: 5px 30px;
-    padding: 0;
+/* Reset básico para padronizar o comportamento dos elementos. */
+* {
     box-sizing: border-box;
-    border-radius: 10px;
-}
-
-/* Configuração gerais */
-
-body{
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    line-height: 2.0;
-    color: #333;
-    background:linear-gradient(
-        180deg,
-        rgb(79, 139, 167, 0.8),
-        rgb(146, 175, 191,0.8)
-        
-    );
-min-height: 100vh;
-
-}
-
-/* links */
-a{
-    color:rgb(2, 29, 40);
-    text-decoration: none;
-    transition: 0.3s;  
-    font-size: 20px;
-    font-weight: 500;
-    cursor: pointer; 
-}
-
-a:hover {
-    color:black;
-    font-size: 25px;
-    font-weight: 600;
-}
-
-nav{
-    background: rgb(0, 13, 22);
-    backdrop-filter: blur(8px);
-    position: sticky;
-    top: 2px;
-    z-index: 1000;
-    box-shadow: 0 3px 15px rgb(0,0,0,0.25);
-    padding: 5px 0 5px 5px;
-}
-
-nav ul{
-    list-style: none;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 25px;
-}
-
-nav li {
     margin: 0;
+    padding: 0;
 }
 
-nav a {
-    color: rgb(176, 185, 194);
+/* Estilo base do corpo, tipografia e fundo do projeto. */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.7;
+    color: var(--text);
+    background: var(--background);
+    min-height: 100vh;
+}
+
+/* Estilo geral de links para manter consistência visual. */
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+}
+
+a:hover,
+a:focus-visible {
+    color: var(--accent);
+    outline: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* Estilo do link de acesso rápido para teclado. */
+.skip-link {
+    position: absolute;
+    left: -999px;
+    top: auto;
+    padding: 0.75rem 1rem;
+    background: var(--surface);
+    color: var(--primary);
+    border-radius: 0.5rem;
+    z-index: 2000;
+}
+
+.skip-link:focus {
+    left: 1rem;
+    top: 1rem;
+}
+
+/* Cabeçalho e navegação com identidade visual mais forte. */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem clamp(1rem, 3vw, 2rem);
+    background: rgba(15, 23, 42, 0.95);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.2);
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #f8fafc;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.brand img {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+}
+
+.nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    list-style: none;
+}
+
+.nav-list a {
+    display: inline-block;
+    padding: 0.6rem 0.9rem;
+    border-radius: 999px;
+    color: #cbd5e1;
     font-weight: 600;
-    padding: 10px 18px;
-    border-radius: 8px;
-    transition: all 0.3s ease;
 }
 
-nav a:hover {
-    background-color:rgb(2, 29, 40);
-    color: rgb(250, 248, 248);
+.nav-list a:hover,
+.nav-list a:focus-visible {
+    background: var(--accent);
+    color: #ffffff;
 }
 
-/* DIVs de Conteúdos */
-
-div {
-    max-width: 90%;
-    min-height: 250px;
-    margin: 30px auto;
-    padding: 35px;
-    background: white;
-    border-radius: 16px;
-    backdrop-filter: blur(5px);
-    box-shadow:0 8px 24px black;
-
+/* Estrutura do conteúdo principal com espaçamento e leitura confortável. */
+main {
+    width: min(1120px, calc(100% - 2rem));
+    margin: 0 auto;
+    padding: 1.5rem 0 3rem;
 }
 
-/* Títulos e Subtítulo */
-
-h1 {
-    font-size: 2.6rem;
-    color: rgb(2, 29, 40);
-    margin-bottom: 25px;
-    border-bottom: 3px solid rgb(2, 29, 40);
-    padding-bottom: 12px;
-    line-height: 1.3;
-}
-h2 {
-    font-size: 1.8rem;
-    color: rgb(2, 29, 40);
-    margin-top: 20px;
-    margin-bottom: 15px;
-}
-h3 { 
-    font-size: 1.4rem;
-    color: rgb(2, 29, 40);
-    margin-top: 20px;
-    margin-bottom: 10px;
+.hero {
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    border-radius: 1.5rem;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(37, 99, 235, 0.9));
+    color: #f8fafc;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.2);
+    margin-bottom: 1.25rem;
 }
 
-p{ 
-    font-size: 1.4rem;
-    font-weight: 220px;
-    color: black;
-    text-align: justify;
-    padding: 20px;
-    margin-bottom: 18px;
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(248, 250, 252, 0.16);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.hero h1,
+.page-article h1 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.hero p,
+.page-article p,
+.content-card p {
+    font-size: 1.05rem;
+    margin-bottom: 1rem;
+    max-width: 70ch;
+}
+
+.btn-primary,
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.8rem 1.1rem;
+    border-radius: 999px;
+    font-weight: 700;
+    margin-top: 0.25rem;
+}
+
+.btn-primary {
+    background: #f8fafc;
+    color: var(--primary);
+}
+
+.btn-secondary {
+    background: var(--accent);
+    color: #ffffff;
+}
+
+.btn-primary:hover,
+.btn-secondary:hover,
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible {
+    transform: translateY(-1px);
+}
+
+/* Cards de conteúdo para organizar melhor cada tema do site. */
+.content-card,
+.page-article {
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+    border-radius: 1.25rem;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+    margin-bottom: 1.25rem;
+}
+
+.content-card h2,
+.page-article h2 {
+    font-size: 1.45rem;
+    margin-bottom: 0.75rem;
+    color: var(--primary);
+}
+
+.content-card ul,
+.page-article ul {
+    padding-left: 1.2rem;
+    margin-bottom: 0.75rem;
+}
+
+.content-card li,
+.page-article li {
+    margin-bottom: 0.6rem;
 }
 
 strong {
-    display: block;
-    margin-top: 20px;
-    padding: 15px;
+    display: inline-block;
+    margin-top: 0.75rem;
+    padding: 0.75rem 0.95rem;
+    border-left: 4px solid var(--accent);
+    border-radius: 0.5rem;
     background: #eff6ff;
-    border-left: 5px solid rgb(0, 13, 22);
-    border-radius: 8px;
-    font-size: 1.1rem;
-
 }
 
-ul {
-    margin: 15px 0 20px 30px;
+/* Rodapé simples e alinhado para fechar a experiência. */
+.site-footer {
+    text-align: center;
+    padding: 1rem 1rem 2rem;
+    color: var(--primary);
 }
-div li {
-    margin-bottom: 10px;
-    font-size: 1.4rem;
-    font-weight: 220px;
-    color: black;
 
+/* Ajustes responsivos para telas menores. */
+@media (max-width: 720px) {
+    .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-list {
+        width: 100%;
+    }
+
+    .nav-list li {
+        flex: 1 1 calc(50% - 0.5rem);
+    }
+
+    .nav-list a {
+        display: block;
+        text-align: center;
+    }
 }
-hr{
-    width: 90%;
-    margin: 20px auto;
-    border: none;
-    border-top: 1px solid black
+
+@media (max-width: 480px) {
+    main {
+        width: min(100% - 1rem, 1120px);
+    }
+
+    .nav-list li {
+        flex-basis: 100%;
+    }
+
+    .content-card,
+    .page-article,
+    .hero {
+        padding: 1.1rem;
+    }
 }
